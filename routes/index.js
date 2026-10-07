@@ -8,17 +8,29 @@ router.get('/', function(req, res, next) {
 
 /* Страница Keylight */
 router.get('/keylight', function(req, res, next) {
-  res.send("<h1>Страница Keylight</h1>");
+  res.render('effect', {
+    title: 'Keylight',
+    picture: '/images/keylight.png',
+    desc: 'Профессиональный инструмент кеинга в Adobe After Effects для удаления зелёного или синего хромакея. Позволяет точно настраивать края маски, подавлять цветные рефлексы (Screen Despill) и чисто отделять объект от фона для дальнейшего композитинга.'
+  });
 });
 
 /* Страница Glow */
 router.get('/glow', function(req, res, next) {
-  res.send("<h1>Страница Glow</h1>");
+  res.render('effect', {
+    title: 'Glow',
+    picture: '/images/glow.png',
+    desc: 'Популярный эффект свечения в Adobe After Effects, используемый в моушн-дизайне и VFX. Создаёт мягкое или интенсивное световое ореольное свечение вокруг ярких участков слоя, текста, логотипов и неоновых элементов с настройкой порога, радиуса и интенсивности.'
+  });
 });
 
 /* Страница 3D Camera Tracker */
 router.get('/tracker', function(req, res, next) {
-  res.send("<h1>Страница 3D Camera Tracker</h1>");
+  res.render('effect', {
+    title: '3D Camera Tracker',
+    picture: '/images/tracker.png',
+    desc: 'Инструмент автоматического анализа движения камеры на видео в Adobe After Effects. Воссоздаёт виртуальную 3D-камеру и облако опорных точек, позволяя точно привязывать текст, графику и 3D-объекты к реальной съёмке.'
+  });
 });
 
 module.exports = router;
