@@ -1,16 +1,14 @@
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/testMongooseAE');
 
-var schema = mongoose.Schema({ name: String });
+var Effect = require('./models/effect.js').Effect;
 
-schema.methods.renderInfo = function() {
-  console.log(this.name + ' применён к композиции After Effects');
-};
+var effect = new Effect({
+  title: 'Keylight',
+  nick: 'keylight'
+});
 
-const Effect = mongoose.model('Effect', schema);
-
-const preset = new Effect({ name: 'Gaussian Blur' });
-preset.save().then(() => {
-  preset.renderInfo();
+effect.save().then(() => {
+  console.log('Эффект Keylight сохранён');
   return mongoose.disconnect();
 });
