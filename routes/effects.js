@@ -2,11 +2,6 @@ var express = require('express');
 var router = express.Router();
 var Effect = require('../models/effect').Effect;
 
-/* GET effects listing. */
-router.get('/', function(req, res, next) {
-  res.send('Новый маршрутизатор, для маршрутов, начинающихся с effects');
-});
-
 /* Страница эффектов */
 router.get('/:nick', async function(req, res, next) {
   try {
