@@ -1,9 +1,10 @@
 var express = require('express');
 var router = express.Router();
 var Effect = require('../models/effect').Effect;
+var checkAuth = require('../middlewares/checkAuth.js');
 
 /* Страница эффектов */
-router.get('/:nick', async function(req, res, next) {
+router.get('/:nick', checkAuth, async function(req, res, next) {
   try {
     var effects = await Effect.find({ nick: req.params.nick });
     console.log(effects);
